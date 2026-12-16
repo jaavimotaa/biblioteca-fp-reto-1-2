@@ -7,3 +7,8 @@ Permitir buscar libros en `Biblioteca` por título o autor sin modificar el mode
 - Búsqueda insensible a mayúsculas y minúsculas (`toLowerCase()`).
 - Coincidencia parcial sobre título o autor.
 - Devolver una lista de `Libro` coincidentes (vacía si no hay resultados).
+
+## 3. Integración en consola
+- Añadir opción `6. Buscar libros` en el menú de `Main.java`.
+- Solicitar texto de consulta y mostrar coincidencia por ID, título, autor y estado.
+- Validar que el criterio de búsqueda no esté en blanco.
