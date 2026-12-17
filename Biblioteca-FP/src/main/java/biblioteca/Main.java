@@ -73,7 +73,11 @@ public class Main {
                             }
                         }
                         case "8" -> System.out.println(biblioteca.estadisticas());
-                        case "0" -> { System.out.println("Hasta pronto."); return; }
+                       case "0" -> {
+                            System.out.println("Resumen final -> " + biblioteca.estadisticas());
+                            System.out.println("Hasta pronto.");
+                            return;
+                        }
                         default -> System.out.println("Opción no válida.");
                     }
                 } catch (IllegalArgumentException ex) {
