@@ -20,10 +20,11 @@ public class Biblioteca {
         return new ArrayList<>(libros.values());
     }
 
-    public boolean prestar(int id, String persona) {
+   public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona)));
+        String prestatarioValidado = validar(persona);
+        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), prestatarioValidado));
         return true;
     }
 
