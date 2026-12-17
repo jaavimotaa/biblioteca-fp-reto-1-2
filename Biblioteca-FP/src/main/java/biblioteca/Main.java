@@ -11,7 +11,7 @@ public class Main {
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== Biblioteca-FP v1.0 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar libros\n0. Salir");
+              System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar libros\n7. Filtrar por estado\n8. Ver estadísticas\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -55,6 +55,24 @@ public class Main {
                                 }
                             }
                         }
+                        case "7" -> {
+                            String tipo = leer(entrada, "Estado (1 = Disponibles, 2 = Prestados): ").trim();
+                            if (!tipo.equals("1") && !tipo.equals("2")) {
+                                System.out.println("Estado no válido. Usa 1 o 2.");
+                            } else {
+                                boolean disponibles = tipo.equals("1");
+                                var filtrados = biblioteca.filtrarPorDisponibilidad(disponibles);
+                                if (filtrados.isEmpty()) {
+                                    System.out.println("No hay libros en ese estado.");
+                                } else {
+                                    for (Libro libro : filtrados) {
+                                        String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
+                                        System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
+                                    }
+                                }
+                            }
+                        }
+                        case "8" -> System.out.println(biblioteca.estadisticas());
                         case "0" -> { System.out.println("Hasta pronto."); return; }
                         default -> System.out.println("Opción no válida.");
                     }
