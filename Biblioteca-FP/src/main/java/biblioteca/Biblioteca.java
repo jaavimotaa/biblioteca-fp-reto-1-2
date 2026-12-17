@@ -52,7 +52,22 @@ public class Biblioteca {
         }
         return encontrados;
     }
+public List<Libro> filtrarPorDisponibilidad(boolean soloDisponibles) {
+        List<Libro> filtrados = new ArrayList<>();
+        for (Libro libro : libros.values()) {
+            if (libro.disponible() == soloDisponibles) {
+                filtrados.add(libro);
+            }
+        }
+        return filtrados;
+    }
 
+    public String estadisticas() {
+        int total = libros.size();
+        int disponibles = filtrarPorDisponibilidad(true).size();
+        int prestados = total - disponibles;
+        return String.format("Total: %d | Disponibles: %d | Prestados: %d", total, disponibles, prestados);
+    }
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("El texto no puede estar vacío.");
