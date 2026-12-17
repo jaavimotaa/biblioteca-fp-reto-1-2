@@ -40,6 +40,18 @@ public class Biblioteca {
         libros.remove(id);
         return true;
     }
+    
+    public List<Libro> buscar(String consulta) {
+        String filtro = validar(consulta).toLowerCase();
+        List<Libro> encontrados = new ArrayList<>();
+        for (Libro libro : libros.values()) {
+            if (libro.titulo().toLowerCase().contains(filtro)
+                    || libro.autor().toLowerCase().contains(filtro)) {
+                encontrados.add(libro);
+            }
+        }
+        return encontrados;
+    }
 
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
